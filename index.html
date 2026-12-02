@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>にこにこ食卓クラブ｜年少〜小3の子供料理教室（埼玉県川口市）</title>
+<meta name="description" content="年少〜小学3年生向けの子供料理教室「にこにこ食卓クラブ」。幼児クラス・小学生クラスで毎月ちがうメニューに挑戦。はじめての方は500円のパン作り体験から。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Googleフォント（丸みのある「Zen Maru Gothic」だけを読み込み、表示速度を優先） -->
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<!-- ファビコン（ブラウザのタブに出る小さなアイコン）：にこにこパンをSVGで直接埋め込み -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 56C10 28 28 10 50 10s40 18 40 46c0 20-16 34-40 34S10 76 10 56z' fill='%23E9A64A'/%3E%3Ccircle cx='37' cy='54' r='5' fill='%23401F12'/%3E%3Ccircle cx='63' cy='54' r='5' fill='%23401F12'/%3E%3Cpath d='M42 66q8 9 16 0' fill='none' stroke='%23401F12' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- SNSでシェアしたときの表示（OGP） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="にこにこ食卓クラブ｜年少〜小3の子供料理教室（埼玉県川口市）">
+<meta property="og:description" content="こねて、まるめて、ふっくら焼けた！手づくりふわふわパン体験講座は500円（税込・材料費込）。">
+<meta property="og:url" content="https://ciwasaki92-spec.github.io/nikoniko-shokutaku-club/">
+<meta property="og:image" content="https://ciwasaki92-spec.github.io/nikoniko-shokutaku-club/images/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- FVの写真を最優先で読み込む（画面幅に合わせて800px版／1600px版） -->
+<link rel="preload" as="image" href="images/fv.webp" imagesrcset="images/fv-800.webp 800w, images/fv.webp 1600w" imagesizes="100vw">
+<!-- デザイン（見た目）はこのCSSファイルを編集 -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+  共通SVG部品：にこにこ顔のパン（<use href="#bun"> で何度でも再利用できます）
+  色を変えたい場合は、この中の fill="#E9A64A" などを編集してください
+============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bun" viewBox="0 0 100 90">
+      <ellipse cx="50" cy="82" rx="38" ry="6" fill="#401F12" opacity=".12"/>
+      <path d="M12 52c0-24 17-40 38-40s38 16 38 40c0 16-14 28-38 28S12 68 12 52z" fill="#E9A64A"/>
+      <path d="M16 50c0-20 15-34 34-34s34 14 34 34" fill="none" stroke="#F6C877" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <path d="M36 24l-4 10M50 21v11M64 24l4 10" stroke="#C47A25" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="38" cy="52" r="4" fill="#401F12"/><circle cx="62" cy="52" r="4" fill="#401F12"/>
+      <circle cx="30" cy="61" r="5.5" fill="#F08A6B" opacity=".75"/><circle cx="70" cy="61" r="5.5" fill="#F08A6B" opacity=".75"/>
+      <path d="M43 61q7 8 14 0" fill="none" stroke="#401F12" stroke-width="3.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ ヘッダー（上部固定。FVではかくれていて、スクロールすると出てくる） ============ -->
+<header class="hd">
+  <div class="hd-in">
+    <a href="#top" class="logo" aria-label="にこにこ食卓クラブ トップへ">
+      <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#bun"/></svg>
+      <span>にこにこ食卓クラブ</span>
+    </a>
+    <nav class="hd-nav" aria-label="ページ内メニュー">
+      <a href="#about">教室について</a><a href="#trial">500円体験</a><a href="#lesson">レッスン</a><a href="#staff">先生</a><a href="#news">お知らせ</a><a href="#access">アクセス</a>
+    </nav>
+    <button class="hd-btn" data-open-modal type="button">体験に申し込む</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ 1. ファーストビュー（FV） ============ -->
+<section class="fv" aria-labelledby="fv-title">
+  <!-- 写真は画面いっぱい。文字とボタンは左下に1列でまとめる -->
+  <div class="fv-txt">
+    <div class="fv-badges">
+      <span class="badge badge-pill">年少〜小3対象</span>
+    </div>
+    <!-- 2行目は1文字ずつぷくっと出る動き（文字を span で分けているので、読み上げ用に aria-label で全文を指定） -->
+    <h1 class="fv-copy" id="fv-title" aria-label="こねて、まるめて、ふっくら焼けた！"><span class="fv-l1" aria-hidden="true">こねて、まるめて、</span><br><mark class="fv-mark" aria-hidden="true"><span style="--i:0">ふ</span><span style="--i:1">っ</span><span style="--i:2">く</span><span style="--i:3">ら</span><span style="--i:4">焼</span><span style="--i:5">け</span><span style="--i:6">た</span><span style="--i:7">！</span></mark></h1>
+    <!-- サブコピーは場所の情報。スマホでは上の「年少〜小3対象」ラベルを隠し、対象年齢もこの1行にまとめる -->
+    <p class="fv-sub fv-slide"><span class="sp-only">年少〜小3対象・</span>川口駅 徒歩5分の子供料理教室</p>
+    <!-- 申し込みボタンと500円シールをひとまとめに（価格はシールで伝えるので、ボタンには入れない） -->
+    <div class="fv-act">
+      <button class="btn btn-lg fv-slide" data-open-modal type="button">
+        パン作り体験に申し込む
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="badge badge-round"><small>体験参加費</small><b>500<span>円</span></b><small>材料費込</small></div>
+    </div>
+  </div>
+  <!-- 写真エリア（画面いっぱい） -->
+  <div class="fv-photo-wrap">
+    <!-- 最初に見える写真なので lazy にしない。※AI生成画像の場合は掲載時に「※画像はイメージです」を入れる -->
+    <img class="fv-photo puff" src="images/fv.webp" srcset="images/fv-800.webp 800w, images/fv.webp 1600w" sizes="100vw" alt="焼きたてのパンを持って笑う女の子と、見守る先生" width="1600" height="900" fetchpriority="high">
+  </div>
+</section>
+
+<!-- ============ 2. 教室について：紹介文＋3つの特徴 ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="nb">年少さんから通える</span><span class="nb">食育の料理教室</span></h2>
+    </div>
+    <p class="about-lead"><strong>「自分でつくれた！」が、<br class="sp-br">食べることを好きになる第一歩。</strong>にこにこ食卓クラブは、<br class="sp-br">年少〜小学3年生のための<br class="sp-br">少人数制の料理教室です。<br class="sp-br">毎月ちがうメニューに、<br class="sp-br">年齢に合わせたやり方で挑戦します。</p>
+    <!-- 3つの特徴：写真とテキストを横並び（flex）。2つ目は左右を入れ替えて交互に並べる -->
+    <div class="points">
+      <article class="point">
+        <div class="point-photo"><img src="images/class-800.webp" srcset="images/class-800.webp 800w, images/class.webp 1200w" sizes="(min-width: 860px) 560px, 100vw" alt="先生と一緒に、子どもたちがパン生地をこねているレッスン風景" width="1200" height="675" loading="lazy" decoding="async" style="object-position:40% 50%"></div>
+        <div class="point-txt">
+          <div class="point-top"><span class="point-num" aria-label="特徴1">1</span><span class="point-pill">年齢別クラス</span></div>
+          <h3><span class="nb">年齢に合わせた2クラスで</span><br><span class="nb">ムリなくステップアップ</span></h3>
+          <p>幼児クラスは「まぜる・のせる・まるめる」など、手を使う作業からスタート。小学生クラスになると、包丁や火を使う作業にも先生と一緒に挑戦します。年齢に合った内容だから、「むずかしくていや」も「かんたんすぎてあきる」もありません。</p>
+        </div>
+      </article>
+      <article class="point">
+        <div class="point-photo"><img src="images/fv-800.webp" srcset="images/fv-800.webp 800w, images/fv.webp 1600w" sizes="(min-width: 860px) 560px, 100vw" alt="パンを持って笑う女の子と、となりで見守る先生" width="1600" height="900" loading="lazy" decoding="async" style="object-position:35% 40%"></div>
+        <div class="point-txt">
+          <div class="point-top"><span class="point-num" aria-label="特徴2">2</span><span class="point-pill">少人数制</span></div>
+          <h3><span class="nb">1クラス6名まで。</span><br><span class="nb">先生の目がしっかり届きます</span></h3>
+          <p>先生が一人ひとりのとなりで声をかけるので、はじめての料理でも安心です。保護者の方は、レッスンを見学しながら待つこともできます。「ちゃんとできるかな」という心配も、その場で見守れます。</p>
+        </div>
+      </article>
+      <article class="point">
+        <div class="point-photo"><img src="images/step3.webp" alt="焼きたてのパンを両手で割ったところ" width="640" height="640" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+        <div class="point-txt">
+          <div class="point-top"><span class="point-num" aria-label="特徴3">3</span><span class="point-pill">お持ち帰り</span></div>
+          <h3><span class="nb">作った料理はおうちへ。</span><br><span class="nb">家族と「おいしい！」を</span></h3>
+          <p>できあがった料理はお持ち帰り。おうちで「これ、ぼくがつくったの！」と話す時間も、レッスンの続きです。毎回イラスト付きのレシピをお渡しするので、おうちでもう一度つくれます。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 500円体験講座（はじめての方向け。申し込みボタンあり） ============ -->
+<section class="trial" id="trial">
+  <svg class="wave wave-top" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V18C100 38 200 38 300 18S500-2 600 18s200 20 300 0 200-20 300 0v22z"/></svg>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="nb">はじめての方は</span><span class="nb">500円体験から</span></h2>
+    </div>
+    <article class="trial-card">
+      <span class="badge badge-pill">500円体験・年少〜小3対象</span>
+      <div class="trial-art">
+        <!-- 体験で作るパンの写真。※AI生成画像の場合は掲載時に「※画像はイメージです」を入れる -->
+        <img src="images/bread.webp" srcset="images/bread-800.webp 800w, images/bread.webp 1400w" sizes="(min-width: 860px) 1000px, 100vw" alt="天板に並んだ、焼きたてでつやつやの丸パン" width="1400" height="788" loading="lazy" decoding="async">
+      </div>
+      <div class="trial-body">
+        <h3 class="menu-name"><span class="nb">手づくりふわふわ</span><span class="nb">パン体験講座</span></h3>
+        <!-- 体験の流れ（3コマ）。写真は images/ フォルダ（step1〜step3.jpg、正方形） -->
+        <ol class="steps" aria-label="体験の流れ">
+          <li>
+            <div class="step-photo step-ill"><img src="images/flow1.webp" alt="両手でパン生地をこねるイラスト" width="480" height="480" loading="lazy" decoding="async"><span class="n">1</span></div>
+            <b>こねる</b>
+          </li>
+          <li>
+            <div class="step-photo step-ill"><img src="images/flow2.webp" alt="生地を両手で丸めるイラスト" width="480" height="480" loading="lazy" decoding="async"><span class="n">2</span></div>
+            <b>まるめる</b>
+          </li>
+          <li>
+            <div class="step-photo step-ill"><img src="images/flow3.webp" alt="焼き上がった丸いパンのイラスト" width="480" height="480" loading="lazy" decoding="async"><span class="n">3</span></div>
+            <b><span class="nb">焼きたて</span><span class="nb">試食</span></b>
+          </li>
+        </ol>
+        <dl class="spec">
+          <div><dt>対象年齢</dt><dd>年少〜小学3年生<br><small><span class="nb">保護者見学OK・</span><span class="nb">一緒に参加もOK</span></small></dd></div>
+          <div><dt>参加費</dt><dd class="price"><b>500<small>円</small></b><span class="nb">（税込・材料費込）</span></dd></div>
+          <!-- 開催日：フォームの希望日程（js/main.js の buildDates）と同じ内容にそろえる -->
+          <div><dt>開催日</dt><dd><span class="nb">毎週土曜</span><br><small><span class="nb">午前 10:00〜11:30／</span><span class="nb">午後 14:00〜15:30</span></small></dd></div>
+          <!-- ↓サンプル値です。実際の所要時間・定員・アレルギー対応に書き換えてください -->
+          <div><dt>所要・定員</dt><dd><span class="nb">約90分／各回6名</span><span class="nb">（少人数制）</span></dd></div>
+          <div><dt>アレルギー</dt><dd><span class="nb">小麦・卵・乳を使用します。</span><span class="nb">お申し込み時に</span><span class="nb">ご相談ください。</span></dd></div>
+        </dl>
+        <div class="point-box">
+          <span class="badge">POINT!</span>
+          <p>おうちで作れる<br><span class="nb">『イラスト付き</span><span class="nb">レシピカード』</span><span class="nb">プレゼント！</span></p>
+        </div>
+        <button class="btn" data-open-modal type="button">
+          500円体験に申し込む
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 4. 今月のレッスン：幼児クラス／小学生クラス（★はむずかしさの目安） ============ -->
+<section class="lesson" id="lesson">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">12月のレッスン</h2>
+      <p class="sec-lead">毎月ちがうメニューを、<br class="sp-br">クラスごとに2品ずつ用意しています。</p>
+    </div>
+    <div class="classes">
+      <!-- 幼児クラス：毎月2メニュー -->
+      <section class="class-box" aria-labelledby="class-kids">
+        <header class="class-head">
+          <h3 id="class-kids">幼児クラス<small>年少〜年長</small></h3>
+          <dl class="class-meta">
+            <div><dt>日程</dt><dd>12/6（日）・12/13（日）10:00〜11:30</dd></div>
+            <div><dt>参加費</dt><dd>2,500円（材料費込）</dd></div>
+          </dl>
+        </header>
+        <div class="dishes">
+          <article class="dish">
+            <div class="dish-ill"><img src="images/onigiri.webp" alt="木のお皿にのった、のりとごまで顔をつけたくまの形のおにぎり" width="816" height="665" loading="lazy" decoding="async"></div>
+            <h4>くまさんおにぎり</h4>
+            <p class="level" aria-label="むずかしさ 3段階中1"><span aria-hidden="true">むずかしさ</span><span class="stars" aria-hidden="true">★<i>★★</i></span></p>
+            <p>のりとごまで顔をつけて、自分だけのくまさんに。</p>
+          </article>
+          <article class="dish">
+            <div class="dish-ill"><img src="images/santa.webp" alt="生クリームといちごでサンタの顔をかざったパンケーキ" width="816" height="665" loading="lazy" decoding="async"></div>
+            <h4>いちごサンタの<span class="nb">パンケーキ</span></h4>
+            <p class="level" aria-label="むずかしさ 3段階中2"><span aria-hidden="true">むずかしさ</span><span class="stars" aria-hidden="true">★★<i>★</i></span></p>
+            <p>焼いたパンケーキに、生クリームといちごでサンタさんをかざります。</p>
+          </article>
+        </div>
+      </section>
+      <!-- 小学生クラス：毎月2メニュー -->
+      <section class="class-box" aria-labelledby="class-school">
+        <header class="class-head">
+          <h3 id="class-school">小学生クラス<small>小1〜小3</small></h3>
+          <dl class="class-meta">
+            <div><dt>日程</dt><dd>12/6（日）・12/13（日）13:30〜15:30</dd></div>
+            <div><dt>参加費</dt><dd>3,000円（材料費込）</dd></div>
+          </dl>
+        </header>
+        <div class="dishes">
+          <article class="dish">
+            <div class="dish-ill"><img src="images/omuraisu.webp" alt="ケチャップでにこにこ顔を描いたふわとろオムライス" width="816" height="665" loading="lazy" decoding="async"></div>
+            <h4>ふわとろオムライス</h4>
+            <p class="level" aria-label="むずかしさ 3段階中2"><span aria-hidden="true">むずかしさ</span><span class="stars" aria-hidden="true">★★<i>★</i></span></p>
+            <p>卵を焼いて、ごはんを包むところまで。ケチャップでお絵かきも。</p>
+          </article>
+          <article class="dish">
+            <div class="dish-ill"><img src="images/cake.webp" alt="いちごと雪だるまの飾りをのせたブッシュ・ド・ノエル" width="816" height="665" loading="lazy" decoding="async"></div>
+            <h4>ブッシュ・ド・ノエル</h4>
+            <p class="level" aria-label="むずかしさ 3段階中3"><span aria-hidden="true">むずかしさ</span><span class="stars" aria-hidden="true">★★★<i></i></span></p>
+            <p>ロールケーキを巻いて、切り株のクリスマスケーキに仕上げます。</p>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div class="lesson-cta">
+      <p>通常レッスンのご予約は、<br class="sp-br">公式LINEで受け付けています。</p>
+      <!-- 公開時は公式LINEの友だち追加URLに差し替え -->
+      <a class="btn btn-sub" href="https://line.me/" target="_blank" rel="noopener">公式LINEで予約する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 季節の特別レッスン（空き状況つき。満席のときはボタンを無効に） ============ -->
+<section class="special" id="special">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">クリスマス特別レッスン</h2>
+      <p class="sec-lead">親子で参加できる、<br class="sp-br">季節のイベントレッスンです。</p>
+    </div>
+    <div class="specials">
+      <article class="sp-card is-full">
+        <div class="sp-ill"><img src="images/xmas1.webp" alt="粉砂糖をふった抹茶色のちぎりパンのリースに、サンタとリボンの飾り" width="720" height="540" loading="lazy" decoding="async"></div>
+        <div class="sp-body">
+          <span class="seat seat-full">満席</span>
+          <h3>ちぎりパンのクリスマスリース</h3>
+          <dl class="sp-meta">
+            <div><dt>日時</dt><dd>12/20（日）10:00〜12:00</dd></div>
+            <div><dt>対象</dt><dd>年少〜小3（親子参加）</dd></div>
+            <div><dt>参加費</dt><dd>3,500円（1組）</dd></div>
+          </dl>
+          <button class="btn btn-sub" type="button" disabled>満席のため受付終了</button>
+        </div>
+      </article>
+      <article class="sp-card">
+        <div class="sp-ill"><img src="images/xmas2.webp" alt="アイシングで顔とボタンを描いたジンジャーブレッドマンのクッキー" width="720" height="540" loading="lazy" decoding="async"></div>
+        <div class="sp-body">
+          <span class="seat">残り2組</span>
+          <h3>ジンジャーブレッドマンのクッキー</h3>
+          <dl class="sp-meta">
+            <div><dt>日時</dt><dd>12/20（日）13:30〜15:00</dd></div>
+            <div><dt>対象</dt><dd>年少〜小3（親子参加）</dd></div>
+            <div><dt>参加費</dt><dd>3,000円（1組）</dd></div>
+          </dl>
+          <!-- 公開時は公式LINEの友だち追加URLに差し替え -->
+          <a class="btn btn-sub" href="https://line.me/" target="_blank" rel="noopener">公式LINEで予約する</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 先生紹介・保護者の声（内容はすべて架空のサンプル） ============ -->
+<section class="staff" id="staff">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">やさしい先生が見守ります</h2>
+    </div>
+    <!-- 先生紹介：横スライド。スマホは指で左右にスワイプ、PCは下の矢印ボタンかドットで切り替え（自動では動かない） -->
+    <div class="staff-slider" role="region" aria-roledescription="カルーセル" aria-label="先生紹介">
+      <!-- スマホ用の切り替えタブ（スライドの上に表示。PCでは下の矢印とドットを使う） -->
+      <div class="staff-tabs">
+        <button type="button" data-go="0" aria-current="true">みどり先生<small>主宰・パン講師</small></button>
+        <button type="button" data-go="1">そうた先生<small>サポートスタッフ</small></button>
+      </div>
+      <div class="staff-track" id="staff-track" tabindex="0">
+        <article class="staff-slide" id="staff-1" aria-roledescription="スライド" aria-label="1 / 2">
+          <div class="staff-photo"><img src="images/staff-midori.webp" alt="キッチンに立って笑顔を見せる、みどり先生" width="720" height="960" loading="lazy" decoding="async"></div>
+          <div class="staff-body">
+            <span class="role">主宰・パン講師</span>
+            <h3>森 みどり<span class="nick">（みどり先生）</span></h3>
+            <p class="roman" lang="en">Mori Midori</p>
+            <ul class="quals" aria-label="資格"><li>管理栄養士</li><li>保育士</li><li>食育インストラクター</li></ul>
+            <p class="bio">保育園の給食室で10年勤務したのち、親子向けの食育教室を開講。2児の母です。「失敗も、おいしい思い出」がモットー。形がいびつでも、世界にひとつのパンとして大切にします。</p>
+          </div>
+        </article>
+        <article class="staff-slide" id="staff-2" aria-roledescription="スライド" aria-label="2 / 2">
+          <div class="staff-photo"><img src="images/staff-sota.webp" alt="教室でしゃがんで笑顔を見せる、そうた先生" width="720" height="960" loading="lazy" decoding="async"></div>
+          <div class="staff-body">
+            <span class="role">サポートスタッフ</span>
+            <h3>青木 颯太<span class="nick">（そうた先生）</span></h3>
+            <p class="roman" lang="en">Aoki Sota</p>
+            <ul class="quals" aria-label="資格"><li>調理師</li><li>幼児食アドバイザー</li></ul>
+            <p class="bio">洋食店で調理師として8年勤務したのち、子ども向け料理教室のサポートに。子どもの目線にしゃがんで声をかけるのが得意で、はじめてのお子様の緊張を笑顔でほぐします。アレルギーなどのご相談もお気軽にどうぞ。</p>
+          </div>
+        </article>
+      </div>
+      <div class="staff-ctrl">
+        <button class="staff-arrow" type="button" data-dir="-1" aria-label="前の先生"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="staff-dots">
+          <button type="button" data-go="0" aria-label="みどり先生を表示" aria-current="true"></button>
+          <button type="button" data-go="1" aria-label="そうた先生を表示"></button>
+        </div>
+        <button class="staff-arrow" type="button" data-dir="1" aria-label="次の先生"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+
+    <h3 class="voice-title">体験に参加した保護者の声</h3>
+    <div class="voices">
+      <figure class="voice"><q>パン生地を粘土のように楽しんでいました！</q><p>こねる時間が一番盛り上がり、帰宅後も「またやりたい」と言っています。</p><cite>年中のお子様の保護者さま</cite></figure>
+      <figure class="voice"><q>駅近で通いやすいです</q><p>JR川口駅から歩いてすぐなので、ベビーカーの下の子連れでも安心でした。</p><cite>年長のお子様の保護者さま</cite></figure>
+      <figure class="voice"><q>家でもレシピカードを見ながら挑戦中です</q><p>イラスト付きで、子どもが自分で読んで準備を手伝ってくれるように。</p><cite>小1のお子様の保護者さま</cite></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. お知らせ・ブログ（新しい順に3件） ============ -->
+<section class="news" id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">お知らせ・ブログ</h2>
+    </div>
+    <div class="posts">
+      <article class="post">
+        <img src="images/xmas2-news.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
+        <div class="post-body">
+          <p class="post-meta"><time datetime="2026-11-20">2026.11.20</time><span class="tag">お知らせ</span></p>
+          <h3>クリスマス特別レッスンの受付をはじめました</h3>
+        </div>
+      </article>
+      <article class="post">
+        <img src="images/step1-news.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+        <div class="post-body">
+          <p class="post-meta"><time datetime="2026-11-15">2026.11.15</time><span class="tag">ブログ</span></p>
+          <h3>11月の幼児クラス「さつまいも蒸しパン」の様子</h3>
+        </div>
+      </article>
+      <article class="post">
+        <img src="images/step2-news.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+        <div class="post-body">
+          <p class="post-meta"><time datetime="2026-11-10">2026.11.10</time><span class="tag">体験講座</span></p>
+          <h3>12月の「500円パン作り体験」日程を公開しました</h3>
+        </div>
+      </article>
+    </div>
+
+    <!-- Instagram：公開時はアカウントURLと投稿画像に差し替え -->
+    <div class="insta">
+      <h3 class="insta-title">Instagram<small>レッスンの様子を<br class="sp-br">毎週お届けしています</small></h3>
+      <!-- 写真が右から左へゆっくり流れ続けるスライダー（JSで同じ写真をもう1組つなげて、切れ目なくループ） -->
+      <div class="insta-slider">
+      <ul class="insta-grid">
+        <li><img src="images/onigiri-sq.webp" alt="くまの形のおにぎり" width="400" height="400" loading="lazy" decoding="async"></li>
+        <li><img src="images/santa-sq.webp" alt="いちごと生クリームのサンタパンケーキ" width="400" height="400" loading="lazy" decoding="async"></li>
+        <li><img src="images/omuraisu-sq.webp" alt="にこにこ顔を描いたオムライス" width="400" height="400" loading="lazy" decoding="async"></li>
+        <li><img src="images/xmas2-sq.webp" alt="ジンジャーブレッドマンのクッキー" width="400" height="400" loading="lazy" decoding="async"></li>
+        <li><img src="images/cake-sq.webp" alt="いちごをのせたブッシュ・ド・ノエル" width="400" height="400" loading="lazy" decoding="async"></li>
+        <li><img src="images/xmas1-sq.webp" alt="ちぎりパンのクリスマスリース" width="400" height="400" loading="lazy" decoding="async"></li>
+      </ul>
+      <button class="insta-pause" type="button" aria-pressed="false" aria-label="写真のスライドを一時停止">
+        <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+      </button>
+      </div>
+      <a class="btn btn-sub" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagramを見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. ACCESS：会場情報・案内図（住所・地図はイメージ） ============ -->
+<section class="access" id="access">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title">教室情報・アクセス</h2>
+    </div>
+    <div class="access-grid">
+      <div class="access-info">
+        <dl>
+          <div><dt>会場</dt><dd>川口市立西公民館 調理実習室</dd></div>
+          <div><dt>住所</dt><dd>〒332-0023 埼玉県川口市飯塚2-3-3</dd></div>
+          <div><dt>アクセス</dt><dd>JR京浜東北線「川口駅」西口より徒歩約5分<br><small>※「西川口公民館」とは別の施設です</small></dd></div>
+          <div><dt>持ち物</dt><dd><ul><li>エプロン</li><li>三角巾（バンダナ可）</li><li>ハンドタオル</li><li>水筒</li></ul></dd></div>
+        </dl>
+      </div>
+      <!-- Googleマップの埋め込み（川口市立西公民館） -->
+      <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3235.919806499677!2d139.712695!3d35.801902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601893680b79eb71%3A0x377d8a443f80c4a!2z5bed5Y-j5biC56uL6KW_5YWs5rCR6aSo!5e0!3m2!1sja!2sjp!4v1795791873895!5m2!1sja!2sjp" title="川口市立西公民館の地図（Googleマップ）" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ページ末尾の最終CTA ============ -->
+<section class="final">
+  <div class="wrap">
+    <h2>まずは<em>500円</em>で、<br><span class="nb">親子のはじめての</span><span class="nb">「できた！」を。</span></h2>
+    <p>年少〜小学3年生／保護者見学OK／<br class="sp-br">作ったパンはお持ち帰り</p>
+    <button class="btn btn-lg" data-open-modal type="button">500円体験に申し込む</button>
+  </div>
+</section>
+</main>
+
+<!-- ============ フッター：お問い合わせ・メニュー・教室情報 ============ -->
+<footer class="ft" id="info">
+  <div class="wrap ft-in">
+    <div class="ft-info">
+      <a href="#top" class="logo ft-logo">
+        <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#bun"/></svg>
+        <span>にこにこ食卓クラブ</span>
+      </a>
+      <p class="ft-lead">年少〜小学3年生の子供料理教室</p>
+      <dl class="ft-dl">
+        <div><dt>会場</dt><dd>川口市立西公民館 調理実習室（JR川口駅 西口 徒歩約5分）</dd></div>
+        <div><dt>開講日</dt><dd>500円体験：毎週土曜／通常レッスン：日曜</dd></div>
+      </dl>
+      <div class="ft-btns">
+        <!-- 公開時は公式LINEの友だち追加URLに差し替え -->
+        <a class="ft-line" href="https://line.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.9-3.5 8.1-6C21.6 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>公式LINEでレッスン予約・相談</a>
+        <button class="ft-mail" data-open-modal type="button">500円体験に申し込む</button>
+      </div>
+      <p class="ft-note">※500円体験はフォーム、通常・特別レッスンは公式LINEで受け付けています。</p>
+    </div>
+    <nav class="ft-nav" aria-label="フッターメニュー">
+      <a href="#about">教室について</a>
+      <a href="#trial">500円パン作り体験</a>
+      <a href="#lesson">今月のレッスン</a>
+      <a href="#special">特別レッスン</a>
+      <a href="#staff">先生紹介</a>
+      <a href="#news">お知らせ・ブログ</a>
+      <a href="#access">アクセス</a>
+    </nav>
+  </div>
+  <div class="ft-bottom">
+    <!-- 個人情報の取り扱い（クリックで本文が開く） -->
+    <details class="privacy" id="privacy">
+      <summary>プライバシーポリシー</summary>
+      <p>お預かりした氏名・連絡先は、体験・レッスンのご案内と日程のご連絡にのみ使用し、ご本人の同意なく第三者に提供することはありません。</p>
+    </details>
+    <p>© にこにこ食卓クラブ</p>
+    <small>※本ページは架空の教室を題材にしたデモサイトです。掲載している写真はイメージです。お申し込み・お問い合わせの送信は行われません。</small>
+  </div>
+</footer>
+
+<!-- ============ 7. 追従CTA：スマホ画面下に固定表示（FVを過ぎると出現／JSで制御） ============ -->
+<div class="sticky" id="sticky">
+  <button class="btn" data-open-modal type="button">500円体験に申し込む</button>
+</div>
+
+<!-- ============================================================
+  予約フォームのモーダル
+  ・data-open-modal 属性を付けたボタンをクリックすると開きます（js/main.js）
+  ・入力項目：希望日程 / お子様の学年 / 保護者名 / 連絡先
+  ・送信後は #done（完了画面）に切り替わります
+============================================================ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" type="button" id="modal-close" aria-label="閉じる">×</button>
+
+    <div class="form-area">
+      <div class="modal-head">
+        <span class="badge badge-pill y">500円体験・年少〜小3対象</span>
+        <h2 id="modal-title">手づくりふわふわパン<br>体験講座のお申し込み</h2>
+        <p>参加費 500円（税込・材料費込）</p>
+      </div>
+
+      <form id="form" novalidate>
+        <!-- 希望日程（選択肢は js/main.js の buildDates() が自動で追加） -->
+        <div class="field" data-field="date">
+          <label for="date">希望日程<span class="req">必須</span></label>
+          <select id="date" name="date" required>
+            <option value="">日程を選んでください</option>
+          </select>
+          <p class="err">希望日程を選択してください。</p>
+        </div>
+
+        <!-- お子様の学年 -->
+        <div class="field" data-field="grade">
+          <fieldset class="grades">
+            <legend>お子様の学年<span class="req">必須</span></legend>
+            <div class="grade-list">
+              <label><input type="radio" name="grade" value="年少" required><span>年少</span></label>
+              <label><input type="radio" name="grade" value="年中"><span>年中</span></label>
+              <label><input type="radio" name="grade" value="年長"><span>年長</span></label>
+              <label><input type="radio" name="grade" value="小1"><span>小1</span></label>
+              <label><input type="radio" name="grade" value="小2"><span>小2</span></label>
+              <label><input type="radio" name="grade" value="小3"><span>小3</span></label>
+            </div>
+          </fieldset>
+          <p class="err">お子様の学年を選択してください。</p>
+        </div>
+
+        <!-- 参加人数（保護者同伴） -->
+        <div class="field" data-field="party">
+          <label for="party">参加人数（お子様＋保護者）<span class="req">必須</span></label>
+          <select id="party" name="party" required>
+            <option value="">選んでください</option>
+            <option value="お子様1名＋保護者1名">お子様1名＋保護者1名</option>
+            <option value="お子様1名＋保護者2名">お子様1名＋保護者2名</option>
+            <option value="お子様2名＋保護者1名">お子様2名＋保護者1名</option>
+            <option value="お子様2名＋保護者2名">お子様2名＋保護者2名</option>
+            <option value="その他（ご要望欄に記入）">その他（ご要望欄に記入）</option>
+          </select>
+          <p class="hint">保護者の方は、ご見学または一緒にご参加いただけます。</p>
+          <p class="err">参加人数を選択してください。</p>
+        </div>
+
+        <!-- 保護者名 -->
+        <div class="field" data-field="parent">
+          <label for="parent">保護者名<span class="req">必須</span></label>
+          <input type="text" id="parent" name="parent" autocomplete="name" placeholder="例）川口 花子" required>
+          <p class="err">保護者のお名前を入力してください。</p>
+        </div>
+
+        <!-- 連絡先：連絡方法（電話／メール）を選ぶと、入力欄とスマホのキーボードが切り替わる（js/main.js の setContactType） -->
+        <div class="field" data-field="contact">
+          <fieldset class="grades">
+            <legend>ご連絡方法<span class="req">必須</span></legend>
+            <div class="grade-list two">
+              <label><input type="radio" name="contactType" value="mail" checked><span>メール</span></label>
+              <label><input type="radio" name="contactType" value="tel"><span>電話</span></label>
+            </div>
+          </fieldset>
+          <label for="contact" id="contact-label" class="sub-label">メールアドレス</label>
+          <input type="email" id="contact" name="contact" autocomplete="email" inputmode="email" placeholder="例）mail@example.com" required>
+          <p class="hint">日程確認のご連絡をさせていただきます。</p>
+          <p class="err" id="contact-err">正しいメールアドレスを入力してください。</p>
+        </div>
+
+        <!-- アレルギー・ご要望（任意） -->
+        <div class="field">
+          <label for="note">アレルギー・ご要望<span class="opt">任意</span></label>
+          <textarea id="note" name="note" rows="3" maxlength="300" placeholder="例）卵アレルギーがあります／はじめてで少し緊張しやすいです"></textarea>
+          <p class="hint">食材や症状が分かる範囲でお書きください（300字まで）。</p>
+        </div>
+
+        <!-- 個人情報の取り扱いへの同意（プライバシーポリシーのページができたら、リンクを付けてください） -->
+        <div class="field" data-field="agree">
+          <label class="check"><input type="checkbox" id="agree" name="agree" required><span>個人情報の取り扱いに同意する</span></label>
+          <p class="hint">お申し込み内容は、体験講座のご連絡にのみ使用します。</p>
+          <p class="err">同意にチェックを入れてください。</p>
+        </div>
+
+        <div class="summary"><span>お支払い（当日）</span><b>500円（税込）</b></div>
+        <button class="btn btn-lg" type="submit">この内容で申し込む</button>
+        <p class="fine">※デモページのため、入力内容は送信・保存されません。</p>
+      </form>
+    </div>
+
+    <div class="done" id="done" aria-live="polite">
+      <svg viewBox="0 0 100 90" aria-hidden="true"><use href="#bun"/></svg>
+      <h2>お申し込みありがとう<br>ございました！</h2>
+      <p>当日、お会いできるのを楽しみにしています。</p>
+      <dl id="done-summary"></dl>
+      <button class="btn" type="button" id="done-close">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- 動作（モーダル開閉・フォーム検証・追従CTA）は js/main.js -->
+<script src="js/main.js"></script>
+</body>
+</html>
